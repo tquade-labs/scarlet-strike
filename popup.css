@@ -30,15 +30,31 @@ header {
 }
 
 .block-o {
-  display: grid;
-  place-items: center;
-  width: 40px;
-  height: 40px;
-  background: var(--white);
-  color: var(--scarlet);
-  border: 3px solid var(--gray);
-  border-radius: 6px;
-  font: 900 28px/1 Georgia, serif;
+  flex: none;
+  width: 36px;
+  height: 44px;
+  overflow: visible;
+}
+
+.block-o use {
+  fill-rule: evenodd;
+  stroke-linejoin: round;
+}
+
+.o-outline {
+  fill: var(--gray);
+  stroke: var(--gray);
+  stroke-width: 5px;
+}
+
+.o-inline {
+  fill: var(--white);
+  stroke: var(--white);
+  stroke-width: 2.5px;
+}
+
+.o-fill {
+  fill: var(--scarlet);
 }
 
 h1 {
