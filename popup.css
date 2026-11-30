@@ -1,0 +1,129 @@
+:root {
+  --scarlet: #bb0000;
+  --scarlet-dark: #8a0000;
+  --gray: #666666;
+  --gray-light: #e8e8e8;
+  --white: #ffffff;
+}
+
+body {
+  width: 260px;
+  margin: 0;
+  font-family: system-ui, -apple-system, sans-serif;
+  background: var(--white);
+  color: #222;
+}
+
+s {
+  text-decoration-color: var(--scarlet);
+  text-decoration-thickness: 2px;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  background: var(--scarlet);
+  color: var(--white);
+  border-bottom: 4px solid var(--gray);
+}
+
+.block-o {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  background: var(--white);
+  color: var(--scarlet);
+  border: 3px solid var(--gray);
+  border-radius: 6px;
+  font: 900 28px/1 Georgia, serif;
+}
+
+h1 {
+  margin: 0;
+  font-size: 18px;
+  letter-spacing: 0.5px;
+}
+
+.tagline {
+  margin: 2px 0 0;
+  font-size: 12px;
+  opacity: 0.9;
+}
+
+.tagline s {
+  text-decoration-color: var(--white);
+}
+
+.toggle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.toggle input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.toggle input:focus-visible + .track {
+  outline: 2px solid var(--scarlet);
+  outline-offset: 2px;
+}
+
+.track {
+  position: relative;
+  width: 40px;
+  height: 22px;
+  background: var(--gray);
+  border-radius: 11px;
+  transition: background 0.15s;
+}
+
+.thumb {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 16px;
+  height: 16px;
+  background: var(--white);
+  border-radius: 50%;
+  transition: transform 0.15s;
+}
+
+.toggle input:checked + .track {
+  background: var(--scarlet);
+}
+
+.toggle input:checked + .track .thumb {
+  transform: translateX(18px);
+}
+
+.count {
+  margin: 0 16px 16px;
+  padding: 10px;
+  background: var(--gray-light);
+  border-left: 4px solid var(--scarlet);
+  font-size: 13px;
+}
+
+#count {
+  font-weight: 800;
+  color: var(--scarlet);
+}
+
+footer {
+  padding: 8px;
+  background: var(--gray);
+  color: var(--white);
+  text-align: center;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
