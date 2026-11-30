@@ -1,4 +1,6 @@
-const MARK_CLASS = 'scarlet-strike-m';
+// One wrapper per text node keeps it a single flex/grid item; each M inside gets its own tag.
+const WRAPPER_TAG = 'scarlet-strike';
+const MARK_TAG = 'scarlet-m';
 const SKIP_TAGS = new Set(['SCRIPT', 'STYLE', 'NOSCRIPT', 'TEXTAREA', 'INPUT', 'SELECT', 'OPTION', 'SVG', 'MATH']);
 const M_PATTERN = /[mM]/;
 
@@ -6,7 +8,7 @@ let observer = null;
 
 function shouldSkip(textNode) {
   const parent = textNode.parentElement;
-  if (!parent || parent.classList.contains(MARK_CLASS)) return true;
+  if (!parent || parent.closest(WRAPPER_TAG)) return true;
   if (parent.closest('[contenteditable=""], [contenteditable="true"]')) return true;
   for (let el = parent; el; el = el.parentElement) {
     if (SKIP_TAGS.has(el.tagName.toUpperCase())) return true;
@@ -16,22 +18,21 @@ function shouldSkip(textNode) {
 
 function strikeTextNode(textNode) {
   const text = textNode.nodeValue;
-  const fragment = document.createDocumentFragment();
+  const wrapper = document.createElement(WRAPPER_TAG);
   let start = 0;
   for (let i = 0; i < text.length; i++) {
     if (text[i] !== 'm' && text[i] !== 'M') continue;
-    if (i > start) fragment.append(text.slice(start, i));
-    const span = document.createElement('span');
-    span.className = MARK_CLASS;
-    span.textContent = text[i];
-    fragment.append(span);
+    if (i > start) wrapper.append(text.slice(start, i));
+    const mark = document.createElement(MARK_TAG);
+    mark.textContent = text[i];
+    wrapper.append(mark);
     start = i + 1;
   }
-  if (start < text.length) fragment.append(text.slice(start));
-  textNode.replaceWith(fragment);
+  if (start < text.length) wrapper.append(text.slice(start));
+  textNode.replaceWith(wrapper);
 }
 
-/** Wraps every m/M in text under `root` with a strikethrough span. */
+/** Wraps every m/M in text under `root` with a strikethrough tag. */
 function strike(root) {
   if (root.nodeType === Node.TEXT_NODE) {
     if (M_PATTERN.test(root.nodeValue) && !shouldSkip(root)) strikeTextNode(root);
@@ -50,9 +51,9 @@ function strike(root) {
 
 function unstrike() {
   const parents = new Set();
-  document.querySelectorAll(`.${MARK_CLASS}`).forEach((span) => {
-    parents.add(span.parentNode);
-    span.replaceWith(span.textContent);
+  document.querySelectorAll(WRAPPER_TAG).forEach((wrapper) => {
+    parents.add(wrapper.parentNode);
+    wrapper.replaceWith(wrapper.textContent);
   });
   parents.forEach((parent) => parent?.normalize());
 }
@@ -83,6 +84,6 @@ chrome.storage.onChanged.addListener((changes) => {
 });
 chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
   if (message === 'count' && window === window.top) {
-    sendResponse(document.querySelectorAll(`.${MARK_CLASS}`).length);
+    sendResponse(document.querySelectorAll(MARK_TAG).length);
   }
 });

@@ -1,4 +1,10 @@
-.scarlet-strike-m {
+/* Custom tags so site rules for span etc. never match; all: unset drops any that do (e.g. `*`). */
+scarlet-strike,
+scarlet-m {
+  all: unset !important;
+}
+
+scarlet-m {
   text-decoration: line-through !important;
   text-decoration-color: #bb0000 !important;
   text-decoration-thickness: 0.12em !important;
