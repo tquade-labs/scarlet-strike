@@ -29,34 +29,6 @@ header {
   border-bottom: 4px solid var(--gray);
 }
 
-.block-o {
-  flex: none;
-  width: 36px;
-  height: 44px;
-  overflow: visible;
-}
-
-.block-o use {
-  fill-rule: evenodd;
-  stroke-linejoin: round;
-}
-
-.o-outline {
-  fill: var(--gray);
-  stroke: var(--gray);
-  stroke-width: 5px;
-}
-
-.o-inline {
-  fill: var(--white);
-  stroke: var(--white);
-  stroke-width: 2.5px;
-}
-
-.o-fill {
-  fill: var(--scarlet);
-}
-
 h1 {
   margin: 0;
   font-size: 18px;
