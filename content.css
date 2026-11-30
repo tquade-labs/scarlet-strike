@@ -6,6 +6,6 @@ scarlet-m {
 
 scarlet-m {
   text-decoration: line-through !important;
-  text-decoration-color: #bb0000 !important;
+  text-decoration-color: var(--scarlet-strike-color, #bb0000) !important;
   text-decoration-thickness: 0.12em !important;
 }

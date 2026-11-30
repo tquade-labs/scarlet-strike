@@ -10,6 +10,7 @@ Ohio State themed Chrome extension that crosses out every M on every page (scarl
 ## Notes
 
 - Skips inputs, text areas, editable areas, scripts, and styles so typing is not affected.
+- Picks the strike color per text run from the text and the background behind it (`color.js`): scarlet when it stands out, bright scarlet on dark pages, gray or light gray when red would blend in. Recolors when the page switches theme.
 - Watches the page for new content, so M's added later get struck too.
 - Turning it off restores the original text on open tabs.
 - Icons are generated: `python3 scripts/make-icons.py` (needs Pillow).
