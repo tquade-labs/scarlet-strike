@@ -1,8 +1,10 @@
 // Picks the strikethrough color with the best contrast for the text's background and color.
 
-// In order of preference: scarlet, bright scarlet (dark pages), gray, light gray.
-const STRIKE_COLORS = ['#bb0000', '#ff4d4d', '#666666', '#d0d0d0'];
-const MIN_BG_CONTRAST = 4.5;
+// Reds always win when one is visible; grays only for red text or red backgrounds.
+const REDS = ['#bb0000', '#ff4d4d'];
+const GRAYS = ['#666666', '#d0d0d0'];
+// WCAG's minimum for non-text graphics such as lines.
+const MIN_BG_CONTRAST = 3;
 const MIN_TEXT_DISTANCE = 120;
 const PAGE_CANVAS = [255, 255, 255, 1];
 
@@ -52,14 +54,19 @@ function contrast(a, b) {
 
 const distance = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
 
-/** Best strike color for text in `el`: the first palette color that stands out from both background and text. */
+const highestContrast = (colors) => colors.reduce((best, c) => (c.bgContrast > best.bgContrast ? c : best), colors[0]);
+
+/** Strike color for text in `el`: the most visible red, else the most visible gray, else whatever contrasts most. */
 function strikeColorFor(el) {
   const bg = backgroundOf(el);
   const text = blend(parseColor(getComputedStyle(el).color), bg);
-  const scored = STRIKE_COLORS.map((hex) => {
+  const score = (hex) => {
     const rgb = parseColor(hex);
     return { hex, bgContrast: contrast(rgb, bg), textDistance: distance(rgb, text) };
-  });
-  const good = scored.find((c) => c.bgContrast >= MIN_BG_CONTRAST && c.textDistance >= MIN_TEXT_DISTANCE);
-  return (good ?? scored.reduce((best, c) => (c.bgContrast > best.bgContrast ? c : best))).hex;
+  };
+  const visible = (colors) =>
+    colors.map(score).filter((c) => c.bgContrast >= MIN_BG_CONTRAST && c.textDistance >= MIN_TEXT_DISTANCE);
+  const pick =
+    highestContrast(visible(REDS)) ?? highestContrast(visible(GRAYS)) ?? highestContrast([...REDS, ...GRAYS].map(score));
+  return pick.hex;
 }
